@@ -1,6 +1,6 @@
 # NDE — Modelo Névora de Diseño y Escritura
 
-Un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Establece la arquitectura de página, el sistema tipográfico, la identidad visual, la estructura editorial y la experiencia de lectura, sobre cinco principios: **rigor, coherencia, funcionalidad, libertad y legibilidad**.
+**Versión 1.0, primera publicación.** Un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Establece la arquitectura de página, el sistema tipográfico, la identidad visual, la estructura editorial y la experiencia de lectura, sobre cinco principios: **rigor, coherencia, funcionalidad, libertad y legibilidad**.
 
 No impone una estética única ni una plantilla obligatoria: regula los límites de la libertad compositiva, no las formas de ejercerla.
 
@@ -17,6 +17,10 @@ No impone una estética única ni una plantilla obligatoria: regula los límites
 1. Leé el manual, o al menos los capítulos 2 (principios) y 3 y 4 (formato y tipografía).
 2. Descargá la plantilla del formato que necesitás y abrila en Word: crea un documento nuevo con los cuatro tipos de texto ya configurados.
 3. Usá la calculadora para consultar márgenes, escala y longitud de línea del formato elegido.
+
+## Estado
+
+NDE 1.0 es una primera versión, publicada para ser probada. Si algo resulta confuso, incompleto o poco práctico, abrí un *issue* en este repositorio: ese comentario es el aporte más valioso en esta etapa.
 
 ## Licencias
 
