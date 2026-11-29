@@ -1,6 +1,6 @@
 # NDE — Modelo Névora de Diseño y Escritura
 
-**Versión 1.0, primera publicación.** Un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Establece la arquitectura de página, el sistema tipográfico, la identidad visual, la estructura editorial y la experiencia de lectura, sobre cinco principios: **rigor, coherencia, funcionalidad, libertad y legibilidad**.
+**Versión 1.0, primera publicación.** Un modelo para diseñar y escribir documentos que propone un cambio de paradigma: el diseño deja de ser opcional o accesorio, como en las normas de presentación uniformes (APA, por ejemplo), y pasa a ser un componente activo del documento, una forma de comunicar sentido y significado. Establece la arquitectura de página, el sistema tipográfico, la identidad visual, la estructura editorial y la experiencia de lectura, sobre cinco principios: **rigor, coherencia, funcionalidad, libertad y legibilidad**.
 
 No impone una estética única ni una plantilla obligatoria: regula los límites de la libertad compositiva, no las formas de ejercerla.
 
