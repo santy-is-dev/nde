@@ -4,34 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NDE — Modelo Névora de Diseño y Escritura</title>
-<meta name="description" content="Modelo de diseño y escritura de documentos: manual, plantillas de Word y calculadora de formato.">
+<meta name="description" content="Modelo de diseño y escritura de documentos: manual, guía de uso, plantillas de Word y calculadora de formato.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{--tinta:#1B2A49;--cobre:#A8481A;--gris:#5B6270;--t1:#EDF0F6;--t2:#FBF1EB}
+:root{--tinta:#1B2A49;--tinta2:#22355F;--cobre:#A8481A;--cobreclaro:#E07B45;--gris:#5B6270;--t1:#EDF0F6;--t2:#FBF1EB}
 *{box-sizing:border-box}
 body{margin:0;color:var(--tinta);font:17px/1.6 Gelasio,Georgia,serif;background:#fff}
 .wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
 .hilo{display:flex;gap:6px;margin-bottom:34px}.hilo i{height:4px;border-radius:2px;background:var(--tinta);flex:1}.hilo i:nth-child(3){background:var(--cobre)}
 .badge{display:inline-block;background:var(--t2);color:var(--cobre);font:500 13px Poppins,sans-serif;padding:4px 12px;border-radius:99px;margin-bottom:14px}
-h1{font:600 38px/1.15 Poppins,sans-serif;margin:0 0 10px}
-.lead{font:400 19px/1.55 Poppins,sans-serif;color:var(--gris);margin:0 0 30px;max-width:720px}
-h2{font:600 22px Poppins,sans-serif;margin:44px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{display:block;text-decoration:none;color:inherit;border:1px solid #dfe3ec;border-radius:12px;padding:18px;background:#fff}
-.card:hover{border-color:var(--cobre)}
-.card h3{font:600 13px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--cobre);margin:0 0 8px}
-.card p{font:400 15px/1.5 Poppins,sans-serif;color:var(--gris);margin:0}
-.card .big{font:600 19px Poppins,sans-serif;color:var(--tinta);margin:0 0 6px}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
-.chip{display:flex;flex-direction:column;text-decoration:none;background:var(--t1);color:var(--tinta);border-radius:10px;padding:12px 14px;font:400 14px Poppins,sans-serif}
-.chip:hover{background:var(--t2)}.chip b{font-weight:600;font-size:16px}.chip span{color:var(--gris);font-size:13px}
+h1{font:600 40px/1.15 Poppins,sans-serif;margin:0 0 10px}
+.lead{font:400 19px/1.55 Poppins,sans-serif;color:var(--gris);margin:0 0 24px;max-width:720px}
+h2{font:600 22px Poppins,sans-serif;margin:48px 0 12px}
 ul.pr{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:0}
 ul.pr li{background:var(--t1);border-radius:99px;padding:5px 14px;font:500 14px Poppins,sans-serif}
-.note{background:var(--t2);border-left:4px solid var(--cobre);padding:12px 16px;border-radius:0 8px 8px 0;font:400 15px/1.55 Poppins,sans-serif}
-code,.cita{font:400 14px/1.6 Poppins,sans-serif;background:var(--t1);padding:12px 14px;border-radius:8px;display:block}
+/* La idea */
+.idea p{margin:0 0 14px}
+.idea .tesis{font:500 22px/1.45 Poppins,sans-serif;color:var(--tinta);border-left:4px solid var(--cobre);padding:2px 0 2px 20px;margin:22px 0 22px}
+.idea .tesis b{color:var(--cobre);font-weight:600}
 .ded{text-align:center;max-width:620px;margin:40px auto 0}.ded i{display:block;width:44px;height:4px;background:var(--cobre);margin:0 auto 18px;border-radius:2px}.ded p{margin:0 0 10px;color:var(--tinta)}.ded .d1{font-style:italic;font-size:19px}
+/* El manual: pieza central */
+.modelo{margin-top:54px;background:var(--tinta);color:#fff;border-radius:16px;padding:34px 34px 32px;position:relative;overflow:hidden}
+.modelo:before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 38px rgba(255,255,255,.04),0 0 0 76px rgba(255,255,255,.03)}
+.modelo:after{content:"";position:absolute;right:50px;top:50px;width:12px;height:12px;border-radius:50%;background:var(--cobreclaro)}
+.modelo .ey{font:600 13px Poppins,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--cobreclaro);margin:0 0 10px}
+.modelo h2{font:600 30px/1.2 Poppins,sans-serif;color:#fff;margin:0 0 10px}
+.modelo p{font:400 16px/1.55 Poppins,sans-serif;color:#C9D1E2;margin:0 0 22px;max-width:560px;position:relative}
+.btn{display:inline-block;font:600 15px Poppins,sans-serif;text-decoration:none;border-radius:10px;padding:12px 22px;background:var(--cobre);color:#fff}
+.btn:hover{background:#8f3a14}
+.modelo .btn{background:var(--cobreclaro);color:var(--tinta)}.modelo .btn:hover{background:#f08e5c}
+.modelo .meta{font:400 13px Poppins,sans-serif;color:#9AA6BF;margin-left:14px}
+/* Derivados */
+.deriv{margin-top:0;padding-top:0}
+.hilov{width:2px;height:34px;background:var(--cobre);margin:0 0 0 34px}
+.guia{background:var(--cobre);color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:14px;position:relative;overflow:hidden}
+.guia:before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 24px rgba(255,255,255,.06)}
+.guia .ey{font:600 13px Poppins,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#FBD9C6;margin:0 0 8px}
+.guia h3{font:600 24px/1.2 Poppins,sans-serif;color:#fff;margin:0 0 8px;text-transform:none;letter-spacing:0}
+.guia p{font:400 15.5px/1.55 Poppins,sans-serif;color:#FDEDE3;margin:0 0 18px;max-width:540px;position:relative}
+.guia .btn{background:#fff;color:var(--tinta)}.guia .btn:hover{background:#FBF1EB}
+.guia .meta{font:400 13px Poppins,sans-serif;color:#FBD9C6;margin-left:14px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.deriv .lbl{font:500 15px Poppins,sans-serif;color:var(--gris);margin:0 0 14px}
+.deriv .lbl b{color:var(--tinta);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;border:1px solid #dfe3ec;border-radius:12px;padding:18px;background:#fff}
+.card h3{font:600 13px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--cobre);margin:0 0 8px}
+.card .big{font:600 18px Poppins,sans-serif;color:var(--tinta);margin:0 0 6px}
+.card p{font:400 14.5px/1.5 Poppins,sans-serif;color:var(--gris);margin:0 0 14px}
+.card .acc{margin-top:auto}
+.link{font:600 14.5px Poppins,sans-serif;color:var(--cobre);text-decoration:none}.link:hover{text-decoration:underline}
+.sel{display:flex;flex-direction:column;gap:8px}
+select{width:100%;font:400 14px Poppins,sans-serif;color:var(--tinta);border:1px solid #cfd5e2;border-radius:8px;padding:8px 10px;background:#fff}
+.btn.sm{font-size:14px;padding:9px 14px;border-radius:8px;text-align:center}
+.card small{display:block;font:400 12.5px/1.45 Poppins,sans-serif;color:var(--gris);margin-top:10px}
+/* Estado, citar, licencias */
+.note{background:var(--t2);border-left:4px solid var(--cobre);padding:12px 16px;border-radius:0 8px 8px 0;font:400 15px/1.55 Poppins,sans-serif;margin-top:36px}
 a{color:var(--cobre)}
-footer{margin-top:50px;border-top:1px solid #dfe3ec;padding-top:14px;font:400 13px/1.6 Poppins,sans-serif;color:var(--gris)}
+.pie{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;border-top:1px solid #dfe3ec;padding-top:22px}
+.pie h3{font:600 14px Poppins,sans-serif;margin:0 0 8px}
+.pie p,.pie .cita{font:400 13.5px/1.6 Poppins,sans-serif;color:var(--gris);margin:0}
+.pie .cita{background:var(--t1);padding:10px 12px;border-radius:8px}
+footer{margin-top:30px;font:400 13px/1.6 Poppins,sans-serif;color:var(--gris)}
+@media(max-width:680px){.guia{padding:22px}.guia .meta{display:block;margin:12px 0 0}h1{font-size:32px}.modelo{padding:26px 22px}.modelo h2{font-size:25px}.pie{grid-template-columns:1fr}.idea .tesis{font-size:19px}.modelo .meta{display:block;margin:12px 0 0}}
 </style>
 </head>
 <body>
@@ -42,43 +77,46 @@ footer{margin-top:50px;border-top:1px solid #dfe3ec;padding-top:14px;font:400 13
 <p class="lead">NDE 1.0: un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Regula la arquitectura de página, la tipografía, la identidad visual, la estructura editorial y la experiencia de lectura.</p>
 <ul class="pr"><li>Rigor</li><li>Coherencia</li><li>Funcionalidad</li><li>Libertad</li><li>Legibilidad</li></ul>
 
+<section class="idea">
 <h2>Qué es y para qué sirve</h2>
 <p>Las normas de presentación más difundidas, como APA, nacieron para uniformar: un formato sobrio y parejo, pensado para que todos los documentos se vean iguales. En ese marco, el diseño es algo secundario: neutro, opcional o directamente ausente. El texto dice el contenido; la forma apenas lo contiene.</p>
-<p>El NDE propone un cambio de paradigma. El diseño deja de ser un adorno que se agrega al final, o algo que conviene evitar, y pasa a ser un <b>componente activo del documento</b>: una forma de comunicar sentido y significado junto con las palabras. La jerarquía, la tipografía, el color, la composición y el recorrido de lectura también dicen algo, y el modelo las trata con ese rigor.</p>
+<p class="tesis">El NDE propone un cambio de paradigma. El diseño deja de ser un adorno que se agrega al final, o algo que conviene evitar, y pasa a ser un <b>componente activo del documento</b>: una forma de comunicar sentido y significado junto con las palabras. La jerarquía, la tipografía, el color, la composición y el recorrido de lectura también dicen algo, y el modelo las trata con ese rigor.</p>
 <p>No compite con APA ni con otros sistemas de citación: conserva sus convenciones como referencia y las integra. Lo que agrega es un marco para diseñar. Reúne, en un solo modelo, criterios para organizar la página, jerarquizar la tipografía, dar identidad visual, estructurar el documento de la portada a la contraportada y cuidar la experiencia de quien lo lee. Fija pocas reglas firmes, como los márgenes de A4 o los cuatro tipos de texto, y deja libre el resto: no impone una estética ni una plantilla.</p>
 <p>Está pensado para quien produce documentos y quiere que se vean y se lean bien sin empezar de cero cada vez: informes, trabajos académicos, manuales, ensayos, publicaciones.</p>
-
 <div class="ded"><i></i><p class="d1">A quienes crean significado.</p><p>Para los creativos, cultivadores de significado y emisores de sentido y mensaje del siglo XXI; para quienes encuentran en las palabras, las imágenes y las formas una manera de comprender el mundo y compartir aquello que merece ser transmitido.</p></div>
+</section>
 
-<h2>Cómo usarlo en tres pasos</h2>
-<div class="cards">
-<div class="card"><h3>1 · Entender</h3><p>Leé la guía de uso: resume lo esencial en 10 páginas. Para el fundamento de cada regla, están los capítulos 2 a 4 del manual.</p></div>
-<div class="card"><h3>2 · Armar</h3><p>Bajá la plantilla del formato que necesitás. Ya trae los estilos configurados y un documento de ejemplo con portada, índice y secciones.</p></div>
-<div class="card"><h3>3 · Comprobar</h3><p>Usá la calculadora para consultar márgenes, escala y longitud de línea, y verificá tu documento contra el manual.</p></div>
+<section class="modelo">
+<div class="ey">El modelo completo</div>
+<h2>Manual Oficial NDE 1.0</h2>
+<p>83 páginas, A4. Los cinco principios, las normas de formato, la tipografía, la identidad visual y la estructura editorial. Es la fuente de la que deriva todo lo demás.</p>
+<a class="btn" href="manual/NDE-1.0-Manual-Oficial.pdf">Abrir el manual</a><span class="meta">PDF · 83 páginas</span>
+</section>
+
+<section class="deriv">
+<div class="hilov"></div>
+<p class="lbl"><b>Del manual derivan tres formas de usarlo.</b> Seguí el orden que te sirva.</p>
+<div class="guia"><div class="ey">1 · Entender</div><h3>Guía de uso de NDE 1.0</h3><p>Lo esencial en 10 páginas: tablas de medidas y una lista de verificación. Cada regla remite al capítulo del manual. Es el mejor punto de partida.</p><a class="btn" href="guia/NDE-1.0-Guia-de-uso.pdf">Abrir la guía</a><span class="meta">PDF · 10 páginas</span></div>
+<div class="cards2">
+<div class="card"><h3>2 · Armar</h3><div class="big">Plantillas de Word</div><p>Una por formato, con los cuatro tipos de texto ya configurados y un documento de ejemplo.</p>
+<div class="acc"><form class="sel" onsubmit="return false"><select id="fmt" aria-label="Formato de la plantilla"><option value="A4">A4 · 210 × 297 mm</option><option value="A3">A3 · 297 × 420 mm</option><option value="Oficio">Oficio · 216 × 330 mm</option><option value="Legal">Legal · 216 × 356 mm</option><option value="Carta">Carta · 216 × 279 mm</option><option value="A5">A5 · 148 × 210 mm</option><option value="Media-Carta">Media Carta · 140 × 216 mm</option><option value="A6">A6 · 105 × 148 mm</option></select><a class="btn sm" id="dl" href="plantillas/NDE-1.0-plantilla-A4.dotx" download>Descargar</a></form>
+<small>Usan Gelasio y Poppins, gratuitas; si no están instaladas, Word las reemplaza y pueden cambiarse en los estilos.</small></div></div>
+<div class="card"><h3>3 · Comprobar</h3><div class="big">Calculadora de formato</div><p>Elegí un formato y obtené medidas, escala tipográfica, interlineado, sangrías y longitud de línea.</p><div class="acc"><a class="link" href="calculadora/">Abrir la calculadora →</a></div></div>
 </div>
+<noscript><p style="font:400 14px Poppins,sans-serif;margin-top:12px">Plantillas: <a href="plantillas/NDE-1.0-plantilla-A3.dotx">A3</a> · <a href="plantillas/NDE-1.0-plantilla-Oficio.dotx">Oficio</a> · <a href="plantillas/NDE-1.0-plantilla-Legal.dotx">Legal</a> · <a href="plantillas/NDE-1.0-plantilla-Carta.dotx">Carta</a> · <a href="plantillas/NDE-1.0-plantilla-A4.dotx">A4</a> · <a href="plantillas/NDE-1.0-plantilla-A5.dotx">A5</a> · <a href="plantillas/NDE-1.0-plantilla-Media-Carta.dotx">Media Carta</a> · <a href="plantillas/NDE-1.0-plantilla-A6.dotx">A6</a></p></noscript>
+</section>
 
-<div class="note" style="margin-top:30px"><b>Estado del proyecto.</b> NDE 1.0 es una primera versión, publicada para ser probada. Todavía no tiene años de uso ni una comunidad detrás: si lo usás y algo resulta confuso, incompleto o poco práctico, ese es justamente el aporte más valioso. Escribilo en los <a href="https://github.com/santy-is-dev/nde/issues">comentarios del repositorio</a> (necesitás una cuenta de GitHub).</div>
+<div class="note"><b>Estado del proyecto.</b> NDE 1.0 es una primera versión, publicada para ser probada. Todavía no tiene años de uso ni una comunidad detrás: si lo usás y algo resulta confuso, incompleto o poco práctico, ese es justamente el aporte más valioso. Escribilo en los <a href="https://github.com/santy-is-dev/nde/issues">comentarios del repositorio</a> (necesitás una cuenta de GitHub).</div>
 
-<h2>Descargas</h2>
-<div class="cards">
-<a class="card" href="guia/NDE-1.0-Guia-de-uso.pdf"><h3>Guía</h3><div class="big">Guía de uso de NDE 1.0</div><p>10 páginas, A4. Lo esencial para componer un documento, con tablas de medidas y una lista de verificación. PDF.</p></a>
-<a class="card" href="manual/NDE-1.0-Manual-Oficial.pdf"><h3>Manual</h3><div class="big">Manual Oficial NDE 1.0</div><p>83 páginas, A4. Principios, normas de formato, tipografía, identidad visual y estructura editorial. PDF.</p></a>
-<a class="card" href="calculadora/"><h3>Herramienta</h3><div class="big">Calculadora de formato</div><p>Elegí un formato y obtené medidas, escala tipográfica, interlineado y sangrías.</p></a>
+<div class="pie">
+<div><h3>Cómo citarlo</h3><div class="cita">Nevora, S. (2026). <i>Manual Oficial NDE 1.0: Modelo Névora de Diseño y Escritura</i>. https://github.com/santy-is-dev/nde</div></div>
+<div><h3>Licencias</h3><p>El contenido (manual, guía, plantillas, textos y diseños) se publica bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: podés usarlo y adaptarlo, incluso comercialmente, citando a Santino Nevora. El código de la calculadora se rige por la licencia MIT. Más detalles en el <a href="https://github.com/santy-is-dev/nde">repositorio</a>.</p></div>
 </div>
-
-<h2>Plantillas de Word</h2>
-<p>Elegí el formato. Se abren como documento nuevo con los cuatro tipos de texto del S.T.F. ya configurados.</p>
-<div class="chips"><a class="chip" href="plantillas/NDE-1.0-plantilla-A3.dotx" download><b>A3</b><span>297 × 420 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Oficio.dotx" download><b>Oficio</b><span>216 × 330 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Legal.dotx" download><b>Legal</b><span>216 × 356 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Carta.dotx" download><b>Carta</b><span>216 × 279 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A4.dotx" download><b>A4</b><span>210 × 297 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A5.dotx" download><b>A5</b><span>148 × 210 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Media-Carta.dotx" download><b>Media Carta</b><span>140 × 216 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A6.dotx" download><b>A6</b><span>105 × 148 mm</span></a></div>
-
-<div class="note" style="margin-top:34px"><b>Tipografías.</b> Las plantillas usan Gelasio y Poppins, que son gratuitas. Si no las tenés instaladas, Word las reemplaza; el modelo no obliga a ninguna fuente y podés cambiarlas en los estilos.</div>
-
-<h2>Cómo citarlo</h2>
-<div class="cita">Nevora, S. (2026). <i>Manual Oficial NDE 1.0: Modelo Névora de Diseño y Escritura</i>. https://github.com/santy-is-dev/nde</div>
-
-<h2>Licencias</h2>
-<p>El contenido (manual, plantillas, textos y diseños) se publica bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0 (CC BY 4.0)</a>: podés usarlo y adaptarlo, incluso comercialmente, citando a Santino Nevora. El código de la calculadora se rige por la licencia MIT. Más detalles en el <a href="https://github.com/santy-is-dev/nde">repositorio</a>.</p>
-
 <footer>Creación de Santino Nevora · NDE 1.0 · 2026</footer>
 </div>
+<script>
+(function(){var s=document.getElementById('fmt'),a=document.getElementById('dl');if(!s||!a)return;
+s.addEventListener('change',function(){a.href='plantillas/NDE-1.0-plantilla-'+s.value+'.dotx';});})();
+</script>
 </body>
 </html>

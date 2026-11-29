@@ -2,6 +2,13 @@
 
 Cada cambio publicado en este repositorio se anota acá, con su fecha. Las decisiones de gestión del modelo se registran además en la base de control del proyecto.
 
+## 1.2 — 2026-11-29
+
+- Se reorganiza la página de inicio para ordenar su jerarquía: primero la idea del modelo; luego el Manual Oficial como pieza central; después, como derivados del manual, la guía de uso (destacada), las plantillas de Word y la calculadora.
+- Las ocho plantillas se descargan desde un selector de formato, en lugar de ocho botones.
+- La cita y las licencias pasan a un pie compacto.
+- No cambia ningún archivo del manual, la guía, las plantillas ni la calculadora.
+
 ## 1.1 — 2026-11-29
 
 - Se agrega la Guía de uso de NDE 1.0 (10 páginas, A4), compuesta con las normas del propio modelo. Incluye un anexo con las herramientas disponibles.
