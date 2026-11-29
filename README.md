@@ -1,2 +1,32 @@
-# nde
-meh
+# NDE — Modelo Névora de Diseño y Escritura
+
+Un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Establece la arquitectura de página, el sistema tipográfico, la identidad visual, la estructura editorial y la experiencia de lectura, sobre cinco principios: **rigor, coherencia, funcionalidad, libertad y legibilidad**.
+
+No impone una estética única ni una plantilla obligatoria: regula los límites de la libertad compositiva, no las formas de ejercerla.
+
+## Qué hay acá
+
+| Carpeta | Contenido |
+| --- | --- |
+| [`manual/`](manual/) | Manual Oficial NDE 1.0 (PDF, 83 páginas) |
+| [`plantillas/`](plantillas/) | Plantillas de Word (.dotx) para los 8 formatos: A3, Oficio, Legal, Carta, A4, A5, Media Carta y A6 |
+| [`calculadora/`](calculadora/) | Calculadora de formato: elegís el formato y obtenés medidas, escala tipográfica, interlineado y sangrías |
+
+## Cómo empezar
+
+1. Leé el manual, o al menos los capítulos 2 (principios) y 3 y 4 (formato y tipografía).
+2. Descargá la plantilla del formato que necesitás y abrila en Word: crea un documento nuevo con los cuatro tipos de texto ya configurados.
+3. Usá la calculadora para consultar márgenes, escala y longitud de línea del formato elegido.
+
+## Licencias
+
+- **Contenido** (manual, plantillas, textos y diseños): [CC BY 4.0](LICENSE-CONTENIDO.md).
+- **Código** de la calculadora: [MIT](LICENSE).
+
+## Cómo citarlo
+
+Nevora, S. (2026). *Manual Oficial NDE 1.0: Modelo Névora de Diseño y Escritura*. https://github.com/santy-is-dev/nde
+
+---
+
+Creación de Santino Nevora.

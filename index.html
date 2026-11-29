@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDE — Modelo Névora de Diseño y Escritura</title>
+<meta name="description" content="Modelo de diseño y escritura de documentos: manual, plantillas de Word y calculadora de formato.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#1B2A49;--cobre:#A8481A;--gris:#5B6270;--t1:#EDF0F6;--t2:#FBF1EB}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 Gelasio,Georgia,serif;background:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 60px}
+.hilo{display:flex;gap:6px;margin-bottom:34px}.hilo i{height:4px;border-radius:2px;background:var(--tinta);flex:1}.hilo i:nth-child(3){background:var(--cobre)}
+h1{font:600 38px/1.15 Poppins,sans-serif;margin:0 0 10px}
+.lead{font:400 19px/1.55 Poppins,sans-serif;color:var(--gris);margin:0 0 30px;max-width:720px}
+h2{font:600 22px Poppins,sans-serif;margin:44px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid #dfe3ec;border-radius:12px;padding:18px;background:#fff}
+.card:hover{border-color:var(--cobre)}
+.card h3{font:600 13px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--cobre);margin:0 0 8px}
+.card p{font:400 15px/1.5 Poppins,sans-serif;color:var(--gris);margin:0}
+.card .big{font:600 19px Poppins,sans-serif;color:var(--tinta);margin:0 0 6px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.chip{display:flex;flex-direction:column;text-decoration:none;background:var(--t1);color:var(--tinta);border-radius:10px;padding:12px 14px;font:400 14px Poppins,sans-serif}
+.chip:hover{background:var(--t2)}.chip b{font-weight:600;font-size:16px}.chip span{color:var(--gris);font-size:13px}
+ul.pr{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:0}
+ul.pr li{background:var(--t1);border-radius:99px;padding:5px 14px;font:500 14px Poppins,sans-serif}
+.note{background:var(--t2);border-left:4px solid var(--cobre);padding:12px 16px;border-radius:0 8px 8px 0;font:400 15px/1.55 Poppins,sans-serif}
+code,.cita{font:400 14px/1.6 Poppins,sans-serif;background:var(--t1);padding:12px 14px;border-radius:8px;display:block}
+a{color:var(--cobre)}
+footer{margin-top:50px;border-top:1px solid #dfe3ec;padding-top:14px;font:400 13px/1.6 Poppins,sans-serif;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hilo"><i></i><i></i><i></i></div>
+<h1>Modelo Névora de Diseño y Escritura</h1>
+<p class="lead">NDE 1.0: un modelo para diseñar y escribir documentos en el que el diseño es parte de cómo se comunica. Regula la arquitectura de página, la tipografía, la identidad visual, la estructura editorial y la experiencia de lectura.</p>
+<ul class="pr"><li>Rigor</li><li>Coherencia</li><li>Funcionalidad</li><li>Libertad</li><li>Legibilidad</li></ul>
+
+<h2>Empezá por acá</h2>
+<div class="cards">
+<a class="card" href="manual/NDE-1.0-Manual-Oficial.pdf"><h3>Manual</h3><div class="big">Manual Oficial NDE 1.0</div><p>83 páginas, A4. Principios, normas de formato, tipografía, identidad visual y estructura editorial. PDF.</p></a>
+<a class="card" href="calculadora/"><h3>Herramienta</h3><div class="big">Calculadora de formato</div><p>Elegí un formato y obtené medidas, escala tipográfica, interlineado y sangrías.</p></a>
+</div>
+
+<h2>Plantillas de Word</h2>
+<p>Elegí el formato. Se abren como documento nuevo con los cuatro tipos de texto del S.T.F. ya configurados.</p>
+<div class="chips"><a class="chip" href="plantillas/NDE-1.0-plantilla-A3.dotx" download><b>A3</b><span>297 × 420 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Oficio.dotx" download><b>Oficio</b><span>216 × 330 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Legal.dotx" download><b>Legal</b><span>216 × 356 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Carta.dotx" download><b>Carta</b><span>216 × 279 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A4.dotx" download><b>A4</b><span>210 × 297 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A5.dotx" download><b>A5</b><span>148 × 210 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-Media-Carta.dotx" download><b>Media Carta</b><span>140 × 216 mm</span></a><a class="chip" href="plantillas/NDE-1.0-plantilla-A6.dotx" download><b>A6</b><span>105 × 148 mm</span></a></div>
+
+<div class="note" style="margin-top:34px"><b>Tipografías.</b> Las plantillas usan Gelasio y Poppins, que son gratuitas. Si no las tenés instaladas, Word las reemplaza; el modelo no obliga a ninguna fuente y podés cambiarlas en los estilos.</div>
+
+<h2>Cómo citarlo</h2>
+<div class="cita">Nevora, S. (2026). <i>Manual Oficial NDE 1.0: Modelo Névora de Diseño y Escritura</i>. https://github.com/santy-is-dev/nde</div>
+
+<h2>Licencias</h2>
+<p>El contenido (manual, plantillas, textos y diseños) se publica bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0 (CC BY 4.0)</a>: podés usarlo y adaptarlo, incluso comercialmente, citando a Santino Nevora. El código de la calculadora se rige por la licencia MIT. Más detalles en el <a href="https://github.com/santy-is-dev/nde">repositorio</a>.</p>
+
+<footer>Creación de Santino Nevora · NDE 1.0 · 2026</footer>
+</div>
+</body>
+</html>

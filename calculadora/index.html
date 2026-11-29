@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+Calculadora de formato NDE 1.0 — código bajo licencia MIT
+Copyright (c) 2026 Santino Nevora
+
+Se concede permiso, libre de cargos, a cualquier persona que obtenga una copia de este software y de los archivos de documentación asociados, para utilizar el software sin restricción, incluyendo sin limitación los derechos de usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias, bajo las siguientes condiciones: el aviso de copyright anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del software.
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de formato NDE 1.0</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#1B2A49;--cobre:#A8481A;--gris:#5B6270;--t1:#EDF0F6;--t2:#FBF1EB;--t3:#F2F3F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 Gelasio,Georgia,serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+.hilo{display:flex;gap:6px;margin-bottom:22px}.hilo i{height:4px;border-radius:2px;background:var(--tinta);flex:1}.hilo i:nth-child(3){background:var(--cobre)}
+h1{font:600 28px/1.2 Poppins,sans-serif;margin:0 0 6px}
+.sub{font:400 15px Poppins,sans-serif;color:var(--gris);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--t1);border-radius:10px;padding:18px}
+label{display:block;font:500 13px Poppins,sans-serif;margin:14px 0 5px}
+label:first-child{margin-top:0}
+select,input[type=number]{width:100%;padding:8px 10px;border:1px solid #c5cbd8;border-radius:6px;font:400 15px Poppins,sans-serif;color:var(--tinta);background:#fff}
+input[type=range]{width:100%;accent-color:var(--cobre)}
+.hint{font:400 12px/1.4 Poppins,sans-serif;color:var(--gris);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.card{border:1px solid #dfe3ec;border-radius:10px;padding:14px;background:#fff}
+.card h3{font:600 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--cobre);margin:0 0 8px}
+.big{font:600 22px Poppins,sans-serif}
+.small{font:400 13px/1.45 Poppins,sans-serif;color:var(--gris)}
+table{width:100%;border-collapse:collapse;font:400 14px Poppins,sans-serif;margin:8px 0 4px}
+th{background:var(--tinta);color:#fff;text-align:left;padding:8px 10px;font-weight:500}
+td{padding:8px 10px;border-bottom:1px solid #e3e6ee}
+td.n,th.n{text-align:right}
+h2{font:600 18px Poppins,sans-serif;margin:24px 0 8px}
+.ok{color:#1d6b3a}.warn{color:var(--cobre)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font:500 13px Poppins,sans-serif}
+.badge.ok{background:#e4f3ea}.badge.warn{background:var(--t2)}.badge.mid{background:var(--t3);color:var(--gris)}
+.page{background:var(--t3);border-radius:10px;padding:16px;display:flex;justify-content:center}
+.note{background:var(--t2);border-left:4px solid var(--cobre);padding:10px 14px;border-radius:0 8px 8px 0;font:400 13px/1.5 Poppins,sans-serif;margin-top:18px}
+footer{margin-top:30px;border-top:1px solid #dfe3ec;padding-top:12px;font:400 12px/1.5 Poppins,sans-serif;color:var(--gris)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hilo"><i></i><i></i><i></i></div>
+<h1>Calculadora de formato NDE 1.0</h1>
+<p class="sub">Elegí un formato y obtené las medidas y reglas del Standard Typesetting Format (S.T.F.) for N.D.E.</p>
+
+<div class="grid">
+<div class="panel">
+<label for="fmt">Formato</label>
+<select id="fmt"></select>
+<div id="mwrap">
+<label for="mar">Margen: <span id="marv"></span> mm</label>
+<input type="range" id="mar" step="0.5">
+<div class="hint" id="marh"></div>
+</div>
+<label for="cols">Columnas</label>
+<select id="cols"></select>
+<div id="gwrap">
+<label for="gut">Medianil (mm)</label>
+<input type="number" id="gut" min="0" step="0.5">
+<div class="hint" id="guth"></div>
+</div>
+<label for="fac">Ancho medio del carácter (en em)</label>
+<input type="number" id="fac" value="0.5" min="0.3" max="0.8" step="0.01">
+<div class="hint">Solo para la estimación orientativa. Depende de la tipografía elegida; 0,5 es un valor típico de texto corrido.</div>
+</div>
+
+<div>
+<div class="cards">
+<div class="card"><h3>Página</h3><div class="big" id="pg"></div><div class="small" id="cat"></div></div>
+<div class="card"><h3>Caja de texto</h3><div class="big" id="box"></div><div class="small" id="colw"></div></div>
+<div class="card"><h3>Sangría (1.ª línea y francesa)</h3><div class="big" id="ind"></div><div class="small">Se aplica a párrafos ordinarios, listas y bloques.</div></div>
+</div>
+
+<h2>Escala tipográfica e interlineado 1,15</h2>
+<table>
+<thead><tr><th>Tipo</th><th>NPE</th><th class="n">Cuerpo</th><th class="n">Interlineado</th></tr></thead>
+<tbody id="eq"></tbody>
+</table>
+<div class="small" id="eqn"></div>
+
+<h2>Longitud de línea</h2>
+<div class="cards">
+<div class="card"><h3>Estimación orientativa</h3><div class="big" id="est"></div><div id="estb" style="margin-top:6px"></div><div class="small" id="estn"></div></div>
+<div class="card"><h3>Comprobación real</h3>
+<label for="real" style="margin-top:0">Promedio de caracteres por línea medido</label>
+<input type="number" id="real" min="0" step="1" placeholder="p. ej. 58">
+<div id="realb" style="margin-top:8px"></div>
+<div class="small" style="margin-top:6px">Muestra de al menos diez líneas completas consecutivas de prosa; sin primeras ni últimas líneas de párrafo, listas, encabezados ni pies.</div></div>
+</div>
+<div class="small" id="geo"></div>
+
+<h2>Vista proporcional de la página</h2>
+<div class="page"><svg id="svg" role="img" aria-label="Esquema de página con márgenes y columnas"></svg></div>
+</div>
+</div>
+
+<div class="note"><b>Alcance.</b> Los valores provienen de los apartados III y IV del NDE (matriz espacial, márgenes, sangrías, escala EJF y condiciones de frontera). La estimación de caracteres por línea es orientativa: la norma establece que prevalece la comprobación sobre la tipografía realmente aplicada. El medianil solo está fijado para A3 (6–8 mm); para los demás formatos queda sujeto a la libertad compositiva.</div>
+<footer>Modelo Névora de Diseño y Escritura · NDE 1.0 · Creación de Santino Nevora<br>Contenido bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">Creative Commons Atribución 4.0 (CC BY 4.0)</a> · Código bajo licencia MIT</footer>
+</div>
+
+<script>
+const F=[
+ {n:'A3',c:'Expandido',w:297,h:420,cols:[2,3],m:[20,25],ind:1.27,sc:0},
+ {n:'Oficio',c:'Completo',w:216,h:330,cols:[1,2],m:[20,25],ind:1.27,sc:0},
+ {n:'Legal',c:'Completo',w:216,h:356,cols:[1,2],m:[20,25],ind:1.27,sc:0},
+ {n:'Carta',c:'Completo',w:216,h:279,cols:[1,2],m:[20,25],ind:1.27,sc:0},
+ {n:'A4',c:'Base',w:210,h:297,cols:[1,2],m:[25.4,25.4],ind:1.27,sc:0},
+ {n:'A5',c:'Compacto',w:148,h:210,cols:[1],m:[15,18],ind:1,sc:0},
+ {n:'Media Carta',c:'Compacto',w:140,h:216,cols:[1],m:[15,18],ind:1,sc:0},
+ {n:'A6',c:'Umbral',w:105,h:148,cols:[1],m:[10,12],ind:0.7,sc:1}
+];
+const S=[[20,16,11,10],[18,14,10,9]];
+const T=['Título','Subtítulo','Estándar','Auxiliar'];
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
+F.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.n+' · '+f.w+' × '+f.h+' mm';$('fmt').appendChild(o)});
+$('fmt').value=4;
+function setup(){
+ const f=F[$('fmt').value];
+ const fixed=f.m[0]===f.m[1];
+ $('mar').min=f.m[0];$('mar').max=f.m[1];$('mar').value=f.m[0];$('mar').disabled=fixed;
+ $('marh').textContent=fixed?'Regla específica de A4: 25,4 mm exactos (2,54 cm) en los cuatro márgenes.':'Rango normativo: '+fmt(f.m[0])+'–'+fmt(f.m[1])+' mm. La medida concreta se elige dentro del rango y se mantiene en todas las páginas equivalentes.';
+ $('cols').innerHTML='';f.cols.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c+(c===1?' columna':' columnas');$('cols').appendChild(o)});
+ $('cols').value=f.cols[0];
+ if(f.n==='A3'){$('gut').min=6;$('gut').max=8;$('gut').value=7;$('guth').textContent='Medianil normativo de A3: 6–8 mm.'}
+ else{$('gut').min=0;$('gut').removeAttribute('max');$('gut').value=6;$('guth').textContent='No fijado por la norma para este formato: queda a criterio compositivo.'}
+ calc();
+}
+function badge(t,k){return '<span class="badge '+k+'">'+t+'</span>'}
+function verdict(n){
+ if(!(n>0))return badge('Sin dato','mid');
+ if(n>=50&&n<=65)return badge('Objetivo preferente (50–65)','ok');
+ if(n>=45&&n<=75)return badge('Dentro del rango admisible (45–75)','ok');
+ return badge('Fuera del rango (45–75)','warn');
+}
+function calc(){
+ const f=F[$('fmt').value];
+ const m=+$('mar').value, cols=+$('cols').value, g=+$('gut').value||0;
+ const bw=f.w-2*m, bh=f.h-2*m, cw=(bw-g*(cols-1))/cols;
+ $('marv').textContent=fmt(m);
+ $('gwrap').style.display=cols>1?'block':'none';
+ $('pg').textContent=f.w+' × '+f.h+' mm';$('cat').textContent='Categoría: '+f.c;
+ $('box').textContent=fmt(bw)+' × '+fmt(bh)+' mm';
+ $('colw').textContent=cols>1?cols+' columnas de '+fmt(cw)+' mm':'1 columna de '+fmt(cw)+' mm';
+ $('ind').textContent=fmt(f.ind)+' cm';
+ const sc=S[f.sc];
+ $('eq').innerHTML=T.map((t,i)=>'<tr><td>'+t+'</td><td>'+f.n+':'+sc[i]+'</td><td class="n">'+sc[i]+' pt</td><td class="n">'+fmt(sc[i]*1.15)+' pt</td></tr>').join('');
+ $('eqn').textContent=(f.sc?'A6 usa la escala desplazada 18 / 14 / 10 / 9 pt. ':'Desde Media Carta hasta A3 rige la escala 20 / 16 / 11 / 10 pt. ')+'El valor normativo es 1,15; los puntos son su resultado aplicado al cuerpo.';
+ const body=sc[2];
+ const est=cw/(body*0.3528*(+$('fac').value||0.5));
+ $('est').textContent='≈ '+Math.round(est)+' caracteres';
+ $('estb').innerHTML=verdict(Math.round(est));
+ $('estn').textContent='Sobre texto Estándar de '+body+' pt en una columna de '+fmt(cw)+' mm.';
+ let geo='Referencia geométrica (cuerpo de 11 pt): medida de línea no mayor a aproximadamente 125 mm. Esta columna: '+fmt(cw)+' mm'+(cw>125&&body===11?' — supera la referencia; conviene usar más columnas o más margen.':'.')+' ';
+ if(f.sc===0&&f.n!=='A4'||f.n==='A4')geo+=(est<50?'Atención: de Media Carta a A3 la escala 20/16/11/10 se conserva cuando el ancho útil permite al menos 50 caracteres por línea en cuerpo de 11 pt; la estimación queda por debajo.':'');
+ $('geo').textContent=geo;
+ const r=+$('real').value;$('realb').innerHTML=r>0?verdict(r):'';
+ draw(f,m,cols,g,bw,bh,cw);
+}
+function draw(f,m,cols,g,bw,bh,cw){
+ const H=360,s=H/f.h,W=f.w*s,sv=$('svg');
+ sv.setAttribute('viewBox','-2 -2 '+(W+4)+' '+(H+4));sv.setAttribute('width',W+4);sv.setAttribute('height',H+4);
+ let h='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#fff" stroke="#1B2A49" stroke-width="1.2"/>';
+ for(let i=0;i<cols;i++){const x=(m+i*(cw+g))*s;h+='<rect x="'+x+'" y="'+m*s+'" width="'+cw*s+'" height="'+bh*s+'" fill="#EDF0F6" stroke="#A8481A" stroke-width="1" stroke-dasharray="4 3"/>';
+  const lines=Math.floor(bh*s/9);for(let k=0;k<lines;k++){h+='<line x1="'+(x+4)+'" x2="'+(x+cw*s-4-(k%7===6?cw*s*.3:0))+'" y1="'+(m*s+6+k*9)+'" y2="'+(m*s+6+k*9)+'" stroke="#9aa3b5" stroke-width="1.6"/>'}}
+ sv.innerHTML=h;
+}
+['fmt'].forEach(i=>$(i).addEventListener('change',setup));
+['mar','cols','gut','fac','real'].forEach(i=>{$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+setup();
+</script>
+</body>
+</html>
