@@ -8,13 +8,14 @@ No impone una estética única ni una plantilla obligatoria: regula los límites
 
 | Carpeta | Contenido |
 | --- | --- |
+| [`guia/`](guia/) | Guía de uso de NDE 1.0 (PDF, 10 páginas): lo esencial para componer un documento |
 | [`manual/`](manual/) | Manual Oficial NDE 1.0 (PDF, 83 páginas) |
 | [`plantillas/`](plantillas/) | Plantillas de Word (.dotx) para los 8 formatos: A3, Oficio, Legal, Carta, A4, A5, Media Carta y A6 |
 | [`calculadora/`](calculadora/) | Calculadora de formato: elegís el formato y obtenés medidas, escala tipográfica, interlineado y sangrías |
 
 ## Cómo empezar
 
-1. Leé el manual, o al menos los capítulos 2 (principios) y 3 y 4 (formato y tipografía).
+1. Leé la guía de uso. Para el fundamento de cada regla, consultá el manual (capítulos 2, 3 y 4).
 2. Descargá la plantilla del formato que necesitás y abrila en Word: crea un documento nuevo con los cuatro tipos de texto ya configurados.
 3. Usá la calculadora para consultar márgenes, escala y longitud de línea del formato elegido.
 
