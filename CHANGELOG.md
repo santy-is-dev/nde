@@ -6,6 +6,7 @@ Cada cambio publicado en este repositorio se anota acá, con su fecha. Las decis
 
 - Guía de uso: el índice y la introducción pasan a páginas separadas. El índice ocupa la página 1 y la introducción la página 2; los números de página del índice se actualizan. La guía pasa a 12 páginas.
 - Página de inicio: se corrige la etiqueta del botón de la guía, que seguía indicando 10 páginas.
+- Página de inicio: el enlace de la guía lleva un número de versión (?v=1.4) para que los navegadores descarguen siempre la versión vigente y no una copia guardada.
 - No cambia ningún archivo del manual, las plantillas ni la calculadora.
 
 ## 1.3 — 2026-12-01
