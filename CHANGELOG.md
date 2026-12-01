@@ -2,6 +2,11 @@
 
 Cada cambio publicado en este repositorio se anota acá, con su fecha. Las decisiones de gestión del modelo se registran además en la base de control del proyecto.
 
+## 1.4 — 2026-12-01
+
+- Guía de uso: el índice y la introducción pasan a páginas separadas. El índice ocupa la página 1 y la introducción la página 2; los números de página del índice se actualizan. La guía pasa a 12 páginas.
+- No cambia ningún archivo del manual, las plantillas ni la calculadora.
+
 ## 1.3 — 2026-12-01
 
 - Guía de uso: se agrega el apartado «Por qué de las reglas» (tabla 8), con el motivo de las reglas que más sorprenden y su fundamento en el manual o, cuando el manual no lo desarrolla, su rótulo «Criterio del autor». La guía pasa a 11 páginas.

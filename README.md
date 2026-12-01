@@ -8,7 +8,7 @@ No impone una estética única ni una plantilla obligatoria: regula los límites
 
 | Carpeta | Contenido |
 | --- | --- |
-| [`guia/`](guia/) | Guía de uso de NDE 1.0 (PDF, 11 páginas): lo esencial para componer un documento |
+| [`guia/`](guia/) | Guía de uso de NDE 1.0 (PDF, 12 páginas): lo esencial para componer un documento |
 | [`manual/`](manual/) | Manual Oficial NDE 1.0 (PDF, 83 páginas) |
 | [`plantillas/`](plantillas/) | Plantillas de Word (.dotx) para los 8 formatos: A3, Oficio, Legal, Carta, A4, A5, Media Carta y A6 |
 | [`calculadora/`](calculadora/) | Calculadora de formato: elegís el formato y obtenés medidas, escala tipográfica, interlineado y sangrías |
